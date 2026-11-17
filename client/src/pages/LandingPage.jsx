@@ -1,14 +1,23 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, BellRing, BriefcaseBusiness, Building2, CalendarCheck, CheckCircle2, Clock3, HelpCircle, LineChart, MapPin, Navigation, ShieldCheck, Smartphone, Ticket, UsersRound } from 'lucide-react';
+import {
+  ArrowRight, BadgeCheck, BellRing, BriefcaseBusiness, Building2,
+  CalendarCheck, CheckCircle2, Clock3, HelpCircle, LineChart,
+  MapPin, Navigation, ShieldCheck, Smartphone, Ticket, UsersRound,
+  Sparkles, Compass, Check
+} from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
 import Logo from '../components/Logo.jsx';
 
-const businessTypes = ['Clinics', 'Hospitals', 'Restaurants', 'Banks', 'Salons', 'Government Offices', 'Service Centers'];
+const businessTypes = [
+  'Clinics', 'Hospitals', 'Restaurants', 'Banks', 'Salons',
+  'Government Offices', 'Service Centers'
+];
+
 const faqs = [
-  ['Is QueLess only for appointments?', 'No. Customers can book appointments or join an active live queue for the same day.'],
-  ['How is wait time calculated?', 'The app multiplies people ahead by the service average duration and improves estimates using completed service history.'],
-  ['Can staff add offline customers?', 'Yes. Walk-in customers can be added by staff and managed in the same queue.']
+  ['Is QueLess only for appointments?', 'No. Customers can book scheduled appointments or join an active live queue remotely for the same day.'],
+  ['How is wait time calculated?', 'The platform multiplies people ahead by the service average duration and improves estimates dynamically using completed service history.'],
+  ['Can staff add offline customers?', 'Yes. Walk-in visitors can be added by staff directly from the operational desk and managed in the same queue.']
 ];
 
 export default function LandingPage() {
@@ -32,103 +41,140 @@ export default function LandingPage() {
     <>
       <PublicNav />
       <main>
+        {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-copy">
-            <span className="eyebrow">Digital queue management for busy businesses</span>
+            <span className="eyebrow">
+              <Sparkles size={14} /> Next-Generation Queue Intelligence
+            </span>
             <h1>QueLess</h1>
-            <p className="hero-tagline">Don't wait in the queue. Join it from anywhere.</p>
+            <p className="hero-tagline">Never wait in physical lines again. Join from anywhere.</p>
             <p className="hero-text">
-              Let customers book appointments, join live queues, track token movement and arrive when their turn is close.
+              QueLess transforms tedious waiting rooms into calm, virtual experiences. Browse verified businesses, secure a live token remotely, monitor queue progress in real-time, and arrive right when your turn is called.
             </p>
             <div className="hero-actions">
-              <Link className="button" to="/signup">Get started <ArrowRight size={18} /></Link>
-              <Link className="button secondary" to="/staff/login">Staff login</Link>
+              <Link className="button" to="/businesses">
+                Explore Businesses <ArrowRight size={18} />
+              </Link>
+              <Link className="button secondary" to="/login">
+                Customer Login
+              </Link>
+              <Link className="button ghost" to="/signup">
+                Sign Up
+              </Link>
             </div>
           </div>
-          <div className="hero-panel" aria-label="Live queue preview">
+
+          {/* Illustrative Product Preview Card (Sample presentation flow, no personal user data) */}
+          <div className="hero-panel" aria-label="Illustrative live queue product preview">
             <div className="panel-top">
-              <span>ABC Clinic</span>
-              <strong>Live Queue</strong>
+              <span>Apex Health Clinic &bull; Main Branch</span>
+              <strong className="preview-live-badge"><span className="pulse-dot" /> Live Demo Flow</strong>
             </div>
             <div className="token-grid">
-              <div><span>Your Token</span><strong>#47</strong></div>
+              <div><span>Sample Token</span><strong>#47</strong></div>
               <div><span>Now Serving</span><strong>#39</strong></div>
               <div><span>People Ahead</span><strong>7</strong></div>
-              <div><span>Estimated Wait</span><strong>35-45 min</strong></div>
+              <div><span>Estimated Wait</span><strong>~35 min</strong></div>
             </div>
-            <div className="progress-track"><span style={{ width: '62%' }} /></div>
-            <p className="approach-note">Your turn is approaching</p>
+            <div className="progress-track"><span style={{ width: '68%' }} /></div>
+            <p className="approach-note">Digital Boarding Pass &bull; Live Turn Updates</p>
           </div>
         </section>
 
-        <section className="stats-strip" aria-label="QueLess impact statistics">
-          <Stat value="Sample" label="statistics below are presentation data" />
-          <Stat value="25+" label="demo business queues supported" />
-          <Stat value="8k+" label="demo customer turns managed" />
+        {/* Public Stat Highlights */}
+        <section className="stats-strip" aria-label="Platform Architecture">
+          <Stat value="Real-Time" label="Instant counter synchronization via MySQL" />
+          <Stat value="Multi-Branch" label="Cross-branch queue load balancing" />
+          <Stat value="Smart GPS" label="Accurate distance and turn estimates" />
         </section>
 
+        {/* The Problem Section */}
         <section className="section-grid">
           <div>
-            <span className="eyebrow">The problem</span>
-            <h2>Queues waste time because customers cannot see what is happening.</h2>
+            <span className="eyebrow">The Challenge</span>
+            <h2>Physical queues waste precious time when waiting is invisible.</h2>
           </div>
           <div className="feature-list">
-            <Feature icon={<Clock3 />} title="Uncertain waiting" text="Customers do not know how many people are ahead or when they should arrive." />
-            <Feature icon={<MapPin />} title="Physical dependency" text="People must stand near the counter even when service will take a long time." />
-            <Feature icon={<LineChart />} title="No historical insight" text="Businesses rarely use completed service data to improve future wait estimates." />
+            <Feature
+              icon={<Clock3 />}
+              title="Blind Waiting"
+              text="Customers stand in line with zero clarity on how many people are ahead or how fast the counter is moving."
+            />
+            <Feature
+              icon={<MapPin />}
+              title="Physical Congestion"
+              text="Patients, banking clients, and diners are forced to crowd lobbies instead of spending time productively."
+            />
+            <Feature
+              icon={<LineChart />}
+              title="Lack of Intelligence"
+              text="Traditional waiting rooms fail to leverage historical throughput data to balance branch workloads."
+            />
           </div>
         </section>
 
+        {/* How It Works Section */}
         <section className="how-section" id="how-it-works">
+          <span className="eyebrow">Seamless Flow</span>
           <h2>How QueLess Works</h2>
           <div className="flow-strip" aria-label="Queue journey">
-            <FlowStep icon={<Smartphone />} label="Join Queue" />
-            <FlowStep icon={<Ticket />} label="Get Token" />
-            <FlowStep icon={<LineChart />} label="Track Position" />
-            <FlowStep icon={<Navigation />} label="Arrive" />
-            <FlowStep icon={<CheckCircle2 />} label="Get Served" />
+            <FlowStep icon={<Compass />} label="1. Find Branch" />
+            <FlowStep icon={<Ticket />} label="2. Join Line" />
+            <FlowStep icon={<LineChart />} label="3. Track Token" />
+            <FlowStep icon={<Navigation />} label="4. Arrive On Time" />
+            <FlowStep icon={<CheckCircle2 />} label="5. Get Served" />
           </div>
           <div className="steps">
-            <Feature icon={<Smartphone />} title="Customers join remotely" text="Search a business, select a service, book an appointment or join today’s live queue." />
-            <Feature icon={<BadgeCheck />} title="Tokens update live" text="The dashboard shows token number, now serving, people ahead and an estimated wait range." />
-            <Feature icon={<ShieldCheck />} title="Staff control the queue" text="Staff call next, complete, skip, and add walk-in customers in the same active queue." />
+            <Feature
+              icon={<Smartphone />}
+              title="Search & Compare"
+              text="Explore nearby clinics, banks, salons, and offices. Compare live wait times and available service desks."
+            />
+            <Feature
+              icon={<BadgeCheck />}
+              title="Remote Token Generation"
+              text="Join today's active line or book future appointments. Receive an instant digital boarding pass with validation QR."
+            />
+            <Feature
+              icon={<ShieldCheck />}
+              title="Unified Counter Management"
+              text="Staff call next, complete consultations, skip absentees, and manage walk-ins from one dedicated dashboard."
+            />
           </div>
         </section>
 
-        <section className="how-section">
-          <span className="eyebrow">Features</span>
-          <h2>Everything needed for a practical queue system</h2>
-          <div className="steps">
-            <Feature icon={<CalendarCheck />} title="Appointments" text="Customers select a service, date and time, then receive a token stored in MySQL." />
-            <Feature icon={<BellRing />} title="Queue updates" text="Polling refreshes active queue status, people ahead and estimated wait ranges." />
-            <Feature icon={<UsersRound />} title="Walk-ins" text="Staff can add offline customers without breaking the digital queue flow." />
-          </div>
-        </section>
-
+        {/* Benefits Section */}
         <section className="benefits-section">
           <div>
-            <span className="eyebrow">For customers</span>
+            <span className="eyebrow">For Customers</span>
             <h2>Arrive closer to your turn.</h2>
-            <p>Customers can track their token, see the current token, check people ahead, and cancel entries when plans change.</p>
+            <p>
+              Monitor your token from your phone, see exact people ahead, receive notifications, and head over when it’s genuinely your turn.
+            </p>
           </div>
           <div>
-            <span className="eyebrow">For businesses</span>
-            <h2>Run the queue from one dashboard.</h2>
-            <p>Staff can call next, complete service, skip absentees, manage services, and view historical performance.</p>
+            <span className="eyebrow">For Businesses</span>
+            <h2>Calm lobbies, organized counters.</h2>
+            <p>
+              Keep counter staff focused on serving customers while our algorithmic queue engine manages flow, walk-ins, and scheduling.
+            </p>
           </div>
         </section>
 
+        {/* Industry Strip */}
         <section className="business-strip">
           <Building2 />
           <div>
-            <h2>Built for B2B SaaS queue operations</h2>
+            <h2>Designed for high-traffic service environments</h2>
             <p>{businessTypes.join(' • ')}</p>
           </div>
         </section>
 
+        {/* FAQ Section */}
         <section className="faq-section">
           <span className="eyebrow">FAQ</span>
-          <h2>Common Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-grid">
             {faqs.map(([question, answer]) => (
               <article className="faq-card" key={question}>
@@ -140,15 +186,24 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Final CTA */}
         <section className="cta-section">
           <BriefcaseBusiness />
-          <h2>Make waiting visible, manageable and shorter.</h2>
-          <Link className="button" to="/businesses">Explore Businesses <ArrowRight size={18} /></Link>
+          <h2>Ready to streamline your queue experience?</h2>
+          <div className="hero-actions" style={{ justifyContent: 'center' }}>
+            <Link className="button" to="/businesses">
+              Explore Businesses <ArrowRight size={18} />
+            </Link>
+            <Link className="button secondary" to="/signup">
+              Create Free Account
+            </Link>
+          </div>
         </section>
       </main>
+
       <footer className="site-footer">
         <Logo />
-        <p>QueLess is a React, Express and MySQL queue-management project built for real DBMS workflows.</p>
+        <p>QueLess &bull; Modern Queue Management &amp; Service Scheduling System</p>
       </footer>
     </>
   );

@@ -4,12 +4,33 @@ import { formatBranchName } from '../utils/format.js';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [customer, setCustomer] = useState(() => JSON.parse(localStorage.getItem('queless_customer') || 'null'));
+  const [customer, setCustomer] = useState(() => {
+    const stored = localStorage.getItem('queless_customer');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (parsed) return parsed;
+      } catch {}
+    }
+    return null;
+  });
+
   const [staff, setStaff] = useState(() => {
-    const storedStaff = JSON.parse(localStorage.getItem('queless_staff') || 'null');
-    return storedStaff?.business_name
-      ? { ...storedStaff, business_name: formatBranchName(storedStaff.business_name) }
-      : storedStaff;
+    try {
+      const stored = localStorage.getItem('queless_staff');
+      if (stored) {
+        const storedStaff = JSON.parse(stored);
+        if (storedStaff) {
+          return storedStaff?.business_name
+            ? { ...storedStaff, business_name: formatBranchName(storedStaff.business_name) }
+            : storedStaff;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to parse stored staff session:', e);
+      localStorage.removeItem('queless_staff');
+    }
+    return null;
   });
 
   function saveCustomer(data) {

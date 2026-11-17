@@ -17,7 +17,17 @@ const PORT = process.env.PORT || 5000;
 const HOST = process.env.HOST || '127.0.0.1';
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://127.0.0.1:5173' }));
+app.use(cors({
+  origin: [
+    'http://127.0.0.1:5173',
+    'http://localhost:5173',
+    'http://127.0.0.1:5000',
+    'http://localhost:5000',
+    'http://127.0.0.1:5001',
+    'http://localhost:5001'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use(morgan('dev'));
 

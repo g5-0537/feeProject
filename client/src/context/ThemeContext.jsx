@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('queless_theme') || 'light');
+  const [theme, setTheme] = useState(() => localStorage.getItem('queless_theme') || 'dark');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

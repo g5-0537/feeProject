@@ -53,8 +53,8 @@ function StaffShell({ children, title = 'Staff Command Center', subtitle }) {
       subtitle={subtitle || `${staff?.business_name || 'Business'} Operational Queue Desk`}
       links={staffLinks}
       onLogout={() => {
-        logoutStaff();
-        navigate('/');
+        navigate('/', { replace: true });
+        setTimeout(() => logoutStaff(), 50);
       }}
     >
       {children}
