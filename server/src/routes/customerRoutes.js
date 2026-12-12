@@ -13,6 +13,9 @@ router.get('/me', async (req, res, next) => {
       'SELECT user_id, name, email, phone, created_at FROM users WHERE user_id = ?',
       [req.auth.id]
     );
+    if (!rows[0]) {
+      return res.status(401).json({ message: 'Customer account not found.' });
+    }
     res.json(rows[0]);
   } catch (error) {
     next(error);

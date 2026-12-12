@@ -20,15 +20,17 @@ import { useAuth } from '../context/AuthContext.jsx';
  * and direct child element wrapping (<ProtectedRoute>{children}</ProtectedRoute>).
  */
 export default function ProtectedRoute({ children, role = 'customer' }) {
-  const { customer, staff } = useAuth();
+  const { customer, staff, isCustomerAuthenticated, isStaffAuthenticated } = useAuth();
   const location = useLocation();
+  const validCustomer = Boolean(customer && isCustomerAuthenticated);
+  const validStaff = Boolean(staff && isStaffAuthenticated);
 
   // Guest Only routes (Login, Signup, Forgot Password)
   if (role === 'guest') {
-    if (staff) {
+    if (validStaff) {
       return <Navigate to="/staff/dashboard" replace />;
     }
-    if (customer) {
+    if (validCustomer) {
       return <Navigate to="/customer/dashboard" replace />;
     }
     return children ? children : <Outlet />;
@@ -36,8 +38,8 @@ export default function ProtectedRoute({ children, role = 'customer' }) {
 
   // Customer Protected routes
   if (role === 'customer') {
-    if (!customer) {
-      if (staff) {
+    if (!validCustomer) {
+      if (validStaff) {
         // Logged in as staff, prevent accessing customer dashboard
         return <Navigate to="/staff/dashboard" replace />;
       }
@@ -48,8 +50,8 @@ export default function ProtectedRoute({ children, role = 'customer' }) {
 
   // Staff Protected routes
   if (role === 'staff') {
-    if (!staff) {
-      if (customer) {
+    if (!validStaff) {
+      if (validCustomer) {
         // Logged in as customer, prevent accessing staff management desk
         return <Navigate to="/customer/dashboard" replace />;
       }
@@ -60,7 +62,7 @@ export default function ProtectedRoute({ children, role = 'customer' }) {
 
   // Any authenticated user
   if (role === 'authenticated') {
-    if (!customer && !staff) {
+    if (!validCustomer && !validStaff) {
       return <Navigate to="/login" state={{ from: location }} replace />;
     }
     return children ? children : <Outlet />;

@@ -41,11 +41,11 @@ function BusinessPageShell({ title, subtitle, children }) {
   if (customer) {
     return (
       <CustomerShell title={title} subtitle={subtitle}>
-        <div className="page-wrap">{children}</div>
+        <div className="page-wrap page-transition-in">{children}</div>
       </CustomerShell>
     );
   }
-  return <><PublicNav /><main className="page-wrap">{children}</main></>;
+  return <><PublicNav /><main className="page-wrap page-transition-in">{children}</main></>;
 }
 
 export function BusinessSearch() {
@@ -90,29 +90,44 @@ export function BusinessSearch() {
 
 
   return (
-      <BusinessPageShell title="Find a queue" subtitle="Search businesses, compare live waits, and join a queue.">
+      <BusinessPageShell title="Explore Businesses" subtitle="Search verified locations, compare live queue waits, and reserve your spot.">
         <div className="page-title">
-          <span className="eyebrow">Find a queue</span>
-          <h1>Search Businesses &amp; Branches</h1>
-          <p>Choose a business branch, view live wait times, and join virtual queues remotely.</p>
+          <span className="eyebrow">Business Discovery</span>
+          <h1>Explore Businesses &amp; Live Queues</h1>
+          <p>Compare live waiting times, browse available services, and join virtual lines or book appointments remotely.</p>
         </div>
 
-        <div className="filter-row">
-          <label className="search-box">
-            <Search size={20} />
-            <input
-              placeholder="Search by name, branch, area, category..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Filter by business type">
+        <div className="business-discovery-bar">
+          <div className="filter-row">
+            <label className="search-box">
+              <Search size={19} />
+              <input
+                placeholder="Search by business name, branch, area, or category..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Filter by business type">
+              {businessTypes.map((item) => (
+                <option key={item || 'all'} value={item}>
+                  {item || 'All Categories'}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="category-chips-row" role="tablist" aria-label="Category filter pills">
             {businessTypes.map((item) => (
-              <option key={item || 'all'} value={item}>
-                {item || 'All Types'}
-              </option>
+              <button
+                key={item || 'all'}
+                type="button"
+                className={`category-chip-btn ${type === item ? 'active' : ''}`}
+                onClick={() => setType(item)}
+              >
+                {item || 'All Categories'}
+              </button>
             ))}
-          </select>
+          </div>
         </div>
 
         {status.error && <p className="soft-alert" role="alert">{status.error} <button className="button small" type="button" onClick={() => setReloadKey((key) => key + 1)}>Retry</button></p>}
@@ -186,6 +201,10 @@ export function BusinessSearch() {
                       <Phone size={15} /> <span>{business.contact}</span>
                     </p>
                   )}
+                  <p className="card-service-count-line">
+                    <CheckCircle2 size={14} />
+                    <span>{business.service_count || 1} service desks available</span>
+                  </p>
                 </div>
 
                 {/* Real-Time Queue Metrics */}
@@ -210,7 +229,7 @@ export function BusinessSearch() {
                     to={`${businessPath}/${business.business_id}`}
                     className="button small primary"
                   >
-                    View Details
+                    Join Queue / Book
                   </Link>
                   <button
                     type="button"
@@ -218,7 +237,7 @@ export function BusinessSearch() {
                     onClick={() => setNavTarget(business)}
                     title="Get Directions via Mappls"
                   >
-                    <Compass size={14} /> Get Directions
+                    <Compass size={14} /> Directions
                   </button>
                 </div>
               </article>

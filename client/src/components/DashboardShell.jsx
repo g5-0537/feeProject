@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { LogOut, Menu, X, ShieldCheck } from 'lucide-react';
 import Logo from './Logo.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -15,6 +15,7 @@ export default function DashboardShell({
   actions
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
   const { customer, staff } = useAuth();
   const queueCtx = useQueue();
   const unreadCount = queueCtx?.unreadNotifications || 0;
@@ -55,13 +56,21 @@ export default function DashboardShell({
               const isNotif = link.to.includes('notifications');
               const isQueue = link.label === 'My Queues';
               const badge = isNotif && unreadCount > 0 ? unreadCount : (isQueue && activeCount > 0 ? activeCount : null);
+              const [linkPath, linkHash] = link.to.split('#');
 
               return (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   end={link.end}
-                  className={({ isActive }) => `side-link-item ${isActive ? 'active' : ''}`}
+                  className={({ isActive }) => {
+                    const activeState = linkHash
+                      ? location.pathname === linkPath && location.hash === `#${linkHash}`
+                      : link.label === 'Overview'
+                        ? isActive && location.hash !== '#active-queues'
+                        : isActive;
+                    return `side-link-item ${activeState ? 'active' : ''}`;
+                  }}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span className="side-link-icon">{link.icon}</span>

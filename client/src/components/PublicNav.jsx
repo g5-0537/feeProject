@@ -7,12 +7,21 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 
 export default function PublicNav() {
-  const { customer, staff, logoutCustomer, logoutStaff } = useAuth();
+  const {
+    customer,
+    staff,
+    isCustomerAuthenticated,
+    isStaffAuthenticated,
+    logoutCustomer,
+    logoutStaff
+  } = useAuth();
   const { count: cartCount, toggleCart } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
+  const showCustomerNav = Boolean(customer && isCustomerAuthenticated && !isStaffAuthenticated);
+  const showStaffNav = Boolean(staff && isStaffAuthenticated && !showCustomerNav);
 
   // Close mobile drawer when location changes
   useEffect(() => {
@@ -93,25 +102,39 @@ export default function PublicNav() {
           {cartCount > 0 && <span className="nav-cart-badge">{cartCount}</span>}
         </button>
         
-        {customer && (
+        {showCustomerNav && (
           <>
             <NavLink to="/customer/dashboard">Customer Dashboard</NavLink>
-            <button type="button" className="nav-button logout-btn" onClick={logoutCustomer}>
+            <button
+              type="button"
+              className="nav-button logout-btn"
+              onClick={() => {
+                logoutCustomer();
+                navigate('/', { replace: true });
+              }}
+            >
               Logout
             </button>
           </>
         )}
         
-        {staff && (
+        {showStaffNav && (
           <>
             <NavLink to="/staff/dashboard">Staff Dashboard</NavLink>
-            <button type="button" className="nav-button logout-btn" onClick={logoutStaff}>
+            <button
+              type="button"
+              className="nav-button logout-btn"
+              onClick={() => {
+                logoutStaff();
+                navigate('/', { replace: true });
+              }}
+            >
               Logout
             </button>
           </>
         )}
 
-        {!customer && !staff && (
+        {!showCustomerNav && !showStaffNav && (
           <>
             <NavLink to="/login">Customer Login</NavLink>
             <NavLink to="/staff/login">Staff Login</NavLink>
@@ -172,7 +195,7 @@ export default function PublicNav() {
             </button>
           </div>
 
-          {customer && (
+          {showCustomerNav && (
             <div className="mobile-nav-section">
               <span className="mobile-section-label">Customer Portal ({customer.name})</span>
               <NavLink to="/customer/dashboard" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
@@ -189,6 +212,7 @@ export default function PublicNav() {
                 onClick={() => {
                   logoutCustomer();
                   setMobileOpen(false);
+                  navigate('/', { replace: true });
                 }}
               >
                 <LogOut size={18} />
@@ -197,7 +221,7 @@ export default function PublicNav() {
             </div>
           )}
 
-          {staff && (
+          {showStaffNav && (
             <div className="mobile-nav-section">
               <span className="mobile-section-label">Staff Portal ({staff.business_name})</span>
               <NavLink to="/staff/dashboard" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
@@ -214,6 +238,7 @@ export default function PublicNav() {
                 onClick={() => {
                   logoutStaff();
                   setMobileOpen(false);
+                  navigate('/', { replace: true });
                 }}
               >
                 <LogOut size={18} />
@@ -222,7 +247,7 @@ export default function PublicNav() {
             </div>
           )}
 
-          {!customer && !staff && (
+          {!showCustomerNav && !showStaffNav && (
             <div className="mobile-nav-section">
               <span className="mobile-section-label">Access &amp; Accounts</span>
               <NavLink to="/login" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>

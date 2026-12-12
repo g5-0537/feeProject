@@ -26,6 +26,11 @@ export async function apiRequest(path, options = {}) {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+      if ((response.status === 401 || response.status === 403) && !path.startsWith('/auth/')) {
+        window.dispatchEvent(new CustomEvent('queless:auth-invalid', {
+          detail: { role: options.staff ? 'staff' : 'customer' }
+        }));
+      }
       // If server returned 404/500/etc when backend exists but endpoint not found, throw ApiError
       throw new ApiError(data.message || 'Request failed', response.status);
     }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Eye, EyeOff, ArrowLeft, CheckCircle2, AlertCircle, Info, Building2, Briefcase, User } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, CheckCircle2, AlertCircle, Info, Building2, Clock3, Ticket, ShieldCheck, SlidersHorizontal, CalendarCheck } from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
+import Logo from '../components/Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { apiRequest } from '../services/api.js';
@@ -200,9 +201,82 @@ function AuthForm({ mode, eyebrow, title, subtitle, buttonText }) {
   return (
     <>
       <PublicNav />
-      <main className="auth-page">
-        <div className="auth-card-container">
-          <form className="auth-card" onSubmit={submit} noValidate>
+      <main className="auth-page page-transition-in">
+        <div className="auth-split-shell">
+          <aside className="auth-editorial-panel">
+            <div>
+              <Logo />
+              <h2>
+                {isStaff
+                  ? 'Calm counter operations, synchronized in real time.'
+                  : 'Skip the crowded lobby. Arrive right on time.'}
+              </h2>
+              <p className="auth-editorial-desc">
+                {isStaff
+                  ? 'Manage active lines, announce tokens, accept walk-ins, and monitor branch wait times from one unified operational desk.'
+                  : 'Secure a virtual token remotely, monitor live counter progress, and keep scheduled appointments organized in one place.'}
+              </p>
+
+              <div className="auth-highlights-list">
+                {isStaff ? (
+                  <>
+                    <div className="auth-highlight-item">
+                      <SlidersHorizontal size={18} />
+                      <div>
+                        <strong>Precision Queue Controls</strong>
+                        <span>Call Next, Complete, Skip, and Re-queue with automatic state safeguards.</span>
+                      </div>
+                    </div>
+                    <div className="auth-highlight-item">
+                      <Building2 size={18} />
+                      <div>
+                        <strong>Walk-In &amp; Service Desk Setup</strong>
+                        <span>Register physical walk-ins into the same queue and configure service durations.</span>
+                      </div>
+                    </div>
+                    <div className="auth-highlight-item">
+                      <ShieldCheck size={18} />
+                      <div>
+                        <strong>Verified Branch Telemetry</strong>
+                        <span>Backed by MySQL persistence and live waiting-room TV screen sync.</span>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="auth-highlight-item">
+                      <Ticket size={18} />
+                      <div>
+                        <strong>Instant Digital Tokens</strong>
+                        <span>Join lines remotely and present your QR boarding pass at the desk.</span>
+                      </div>
+                    </div>
+                    <div className="auth-highlight-item">
+                      <Clock3 size={18} />
+                      <div>
+                        <strong>Live Waiting Estimates</strong>
+                        <span>Track people ahead and currently serving numbers as counters advance.</span>
+                      </div>
+                    </div>
+                    <div className="auth-highlight-item">
+                      <CalendarCheck size={18} />
+                      <div>
+                        <strong>Appointments &amp; History</strong>
+                        <span>Book future visits and review your complete queue and appointment log.</span>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="auth-editorial-foot">
+              Protected role-based access &bull; {isStaff ? 'Staff Operations Portal' : 'Customer Queue Portal'}
+            </div>
+          </aside>
+
+          <div className="auth-form-panel">
+            <form className="auth-card" onSubmit={submit} noValidate>
             {/* Header section with clean visual hierarchy */}
             <div className="auth-card-header">
               <span className="auth-pill-badge">{eyebrow}</span>
@@ -519,6 +593,7 @@ function AuthForm({ mode, eyebrow, title, subtitle, buttonText }) {
               )}
             </div>
           </form>
+          </div>
         </div>
       </main>
     </>

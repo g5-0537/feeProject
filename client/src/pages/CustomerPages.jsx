@@ -141,6 +141,10 @@ export function CustomerDashboard() {
     </button>
   );
 
+  const hasActiveQueues = data.activeQueues.length > 0;
+  const hasAppointments = data.appointments.length > 0;
+  const showOverviewStats = loading || hasActiveQueues || hasAppointments;
+
   return (
     <CustomerShell title={dynamicTitle} subtitle={dynamicSubtitle} actions={headerActions}>
       {/* Confirm Cancel Modal */}
@@ -154,141 +158,185 @@ export function CustomerDashboard() {
         onCancel={() => setCancelModal({ open: false, entryId: null })}
       />
 
-      {/* 1. Spacious Statistic Cards */}
-      <section className="stats-grid saas-stats-grid">
-        <StatCard
-          label="Active Queues"
-          value={data.activeQueues.length}
-          caption={data.activeQueues.length === 1 ? '1 active ticket in line' : `${data.activeQueues.length} lines waiting`}
-          icon={<Ticket size={22} />}
-        />
-        <StatCard
-          label="Upcoming Appointments"
-          value={data.appointments.length}
-          caption={data.appointments.length > 0 ? 'Confirmed reservations' : 'No upcoming bookings'}
-          icon={<CalendarDays size={22} />}
-        />
-        <StatCard
-          label="Estimated Wait"
-          value={data.activeQueues[0]?.estimated_wait || '0 mins'}
-          caption={data.activeQueues[0] ? `${data.activeQueues[0].people_ahead} people ahead` : 'Queue line free'}
-          icon={<Clock size={22} />}
-        />
-        <StatCard
-          label="Notification Alerts"
-          value={data.notifications.length}
-          caption="Real-time alerts"
-          icon={<Bell size={22} />}
-        />
-      </section>
+      {/* 1. Dynamic Overview Stats (only shown when active queues or appointments exist) */}
+      {showOverviewStats && (
+        <section className="stats-grid saas-stats-grid page-transition-in">
+          <StatCard
+            label="Active Queues"
+            value={data.activeQueues.length}
+            caption={data.activeQueues.length === 1 ? '1 active ticket in line' : `${data.activeQueues.length} lines waiting`}
+            icon={<Ticket size={22} />}
+          />
+          <StatCard
+            label="Upcoming Appointments"
+            value={data.appointments.length}
+            caption={data.appointments.length > 0 ? 'Confirmed reservations' : 'No upcoming bookings'}
+            icon={<CalendarDays size={22} />}
+          />
+          <StatCard
+            label="Estimated Wait"
+            value={data.activeQueues[0]?.estimated_wait || 'No wait'}
+            caption={data.activeQueues[0] ? `${data.activeQueues[0].people_ahead} people ahead` : 'No active queue line'}
+            icon={<Clock size={22} />}
+          />
+          <StatCard
+            label="Notification Alerts"
+            value={data.notifications.length}
+            caption="Real-time alerts"
+            icon={<Bell size={22} />}
+          />
+        </section>
+      )}
 
-      {/* 2. Prominent Active Queue Card */}
-      <section className="prominent-queue-section" id="active-queues">
-        <div className="section-header-flex">
-          <div>
-            <h2 className="section-heading">Live Queue Status</h2>
-            <p className="section-subheading">Your active tokens and real-time position updates</p>
-          </div>
-          {loading && <span className="live-sync-indicator"><RefreshCw size={12} className="spin-fast" /> Syncing</span>}
-        </div>
+      {/* 2. Prominent Active Queue Card OR Meaningful Empty Showcase */}
+      <section className="prominent-queue-section page-transition-in" id="active-queues">
+        {!loading && !hasActiveQueues && !hasAppointments ? (
+          <div className="customer-empty-showcase">
+            <div className="empty-showcase-copy">
+              <span className="eyebrow">Your Personal Queue Space</span>
+              <h2>No active queues or upcoming visits yet.</h2>
+              <p>
+                Find a nearby clinic, bank, salon, or service center to claim a digital token remotely, or schedule an appointment for a calmer arrival.
+              </p>
+              <div className="empty-showcase-actions">
+                <Link to="/customer/businesses" className="button primary">
+                  <Building2 size={17} /> Explore Businesses
+                </Link>
+                <Link to="/customer/businesses" className="button secondary">
+                  <CalendarDays size={17} /> Book an Appointment
+                </Link>
+                {data.queueHistory.length > 0 && (
+                  <Link to="/customer/queues" className="button ghost">
+                    <History size={17} /> View Past Visits ({data.queueHistory.length})
+                  </Link>
+                )}
+              </div>
+            </div>
 
-        {data.activeQueues.length > 0 ? (
-          <div className="active-queues-stack">
-            {data.activeQueues.map((item, idx) => {
-              const peopleAhead = Number(item.people_ahead) || 0;
-              const totalEst = peopleAhead + 1;
-              const progressPct = Math.max(10, Math.min(100, Math.round((1 / totalEst) * 100)));
-
-              return (
-                <article className="active-queue-hero-card" key={item.entry_id}>
-                  <div className="hero-card-header">
-                    <div className="hero-biz-info">
-                      <span className="hero-biz-service-tag">{item.service_name || 'General Consultation'}</span>
-                      <h3 className="hero-biz-name">{item.business_name}</h3>
-                      {item.business_address && (
-                        <p className="hero-biz-address">
-                          <MapPin size={13} /> {item.business_address}
-                        </p>
-                      )}
-                    </div>
-                    <div className="hero-badge-group">
-                      <StatusBadge status={item.status || 'Waiting'} />
-                      {idx === 0 && <span className="primary-focus-pill">Primary Turn</span>}
-                    </div>
-                  </div>
-
-                  <div className="hero-token-display">
-                    <div className="token-number-box">
-                      <span className="token-label">YOUR TOKEN</span>
-                      <div className="token-digits">#{item.token_number}</div>
-                    </div>
-
-                    <div className="hero-metrics-grid">
-                      <div className="hero-metric-tile">
-                        <span className="metric-tile-label">Currently Serving</span>
-                        <strong className="metric-tile-val">#{item.current_token || '--'}</strong>
-                      </div>
-                      <div className="hero-metric-tile">
-                        <span className="metric-tile-label">People Ahead</span>
-                        <strong className="metric-tile-val">{peopleAhead}</strong>
-                      </div>
-                      <div className="hero-metric-tile highlight">
-                        <span className="metric-tile-label">Est. Waiting Time</span>
-                        <strong className="metric-tile-val">{item.estimated_wait || 'Calculating'}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Visual Progress Bar */}
-                  <div className="hero-progress-container">
-                    <div className="hero-progress-labels">
-                      <span>{peopleAhead === 0 ? 'You are next in line! Head to the counter.' : `${peopleAhead} people ahead of you`}</span>
-                      <span className="progress-percent-val">{progressPct}%</span>
-                    </div>
-                    <div className="hero-progress-track">
-                      <div className="hero-progress-fill" style={{ width: `${progressPct}%` }} />
-                    </div>
-                  </div>
-
-                  {/* Quick Action Buttons */}
-                  <div className="hero-actions-bar">
-                    <Link to={`/customer/queue/${item.entry_id}`} className="button primary">
-                      <Ticket size={16} /> Live Boarding Pass & QR
-                    </Link>
-                    {item.latitude && item.longitude && (
-                      <button
-                        type="button"
-                        className="button secondary"
-                        onClick={() => openMapNavigation(item.latitude, item.longitude, item.business_address, item.business_name)}
-                      >
-                        <Navigation size={15} /> Get Directions
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="button ghost danger-text"
-                      onClick={() => setCancelModal({ open: true, entryId: item.entry_id })}
-                    >
-                      <XCircle size={15} /> Leave Queue
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+            <div className="empty-showcase-visual">
+              <div className="empty-visual-step">
+                <span className="empty-visual-num">1</span>
+                <span>Compare live wait times across nearby branches</span>
+              </div>
+              <div className="empty-visual-step">
+                <span className="empty-visual-num">2</span>
+                <span>Receive your digital token &amp; QR boarding pass</span>
+              </div>
+              <div className="empty-visual-step">
+                <span className="empty-visual-num">3</span>
+                <span>Arrive right as your counter turn approaches</span>
+              </div>
+            </div>
           </div>
         ) : (
-          <div className="empty-queue-hero-card">
-            <div className="empty-queue-icon">
-              <Ticket size={32} />
+          <>
+            <div className="section-header-flex">
+              <div>
+                <h2 className="section-heading">Live Queue Status</h2>
+                <p className="section-subheading">Your active tokens and real-time position updates</p>
+              </div>
+              {loading && <span className="live-sync-indicator"><RefreshCw size={12} className="spin-fast" /> Syncing</span>}
             </div>
-            <div className="empty-queue-content">
-              <h3>You have no active queues right now</h3>
-              <p>Skip physical waiting lines. Search for nearby clinics, banks, salons, or government offices to join virtual queues remotely.</p>
-              <Link to="/customer/businesses" className="button primary small">
-                <Building2 size={16} /> Explore Businesses & Join
-              </Link>
-            </div>
-          </div>
+
+            {hasActiveQueues ? (
+              <div className="active-queues-stack">
+                {data.activeQueues.map((item, idx) => {
+                  const peopleAhead = Number(item.people_ahead) || 0;
+                  const totalEst = peopleAhead + 1;
+                  const progressPct = Math.max(10, Math.min(100, Math.round((1 / totalEst) * 100)));
+
+                  return (
+                    <article className="active-queue-hero-card" key={item.entry_id}>
+                      <div className="hero-card-header">
+                        <div className="hero-biz-info">
+                          <span className="hero-biz-service-tag">{item.service_name || 'General Consultation'}</span>
+                          <h3 className="hero-biz-name">{item.business_name}</h3>
+                          {item.business_address && (
+                            <p className="hero-biz-address">
+                              <MapPin size={13} /> {item.business_address}
+                            </p>
+                          )}
+                        </div>
+                        <div className="hero-badge-group">
+                          <StatusBadge status={item.status || 'Waiting'} />
+                          {idx === 0 && <span className="primary-focus-pill">Primary Turn</span>}
+                        </div>
+                      </div>
+
+                      <div className="hero-token-display">
+                        <div className="token-number-box">
+                          <span className="token-label">YOUR TOKEN</span>
+                          <div className="token-digits">#{item.token_number}</div>
+                        </div>
+
+                        <div className="hero-metrics-grid">
+                          <div className="hero-metric-tile">
+                            <span className="metric-tile-label">Currently Serving</span>
+                            <strong className="metric-tile-val">#{item.current_token || '--'}</strong>
+                          </div>
+                          <div className="hero-metric-tile">
+                            <span className="metric-tile-label">People Ahead</span>
+                            <strong className="metric-tile-val">{peopleAhead}</strong>
+                          </div>
+                          <div className="hero-metric-tile highlight">
+                            <span className="metric-tile-label">Est. Waiting Time</span>
+                            <strong className="metric-tile-val">{item.estimated_wait || 'Calculating'}</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Visual Progress Bar */}
+                      <div className="hero-progress-container">
+                        <div className="hero-progress-labels">
+                          <span>{peopleAhead === 0 ? 'You are next in line! Head to the counter.' : `${peopleAhead} people ahead of you`}</span>
+                          <span className="progress-percent-val">{progressPct}%</span>
+                        </div>
+                        <div className="hero-progress-track">
+                          <div className="hero-progress-fill" style={{ width: `${progressPct}%` }} />
+                        </div>
+                      </div>
+
+                      {/* Quick Action Buttons */}
+                      <div className="hero-actions-bar">
+                        <Link to={`/customer/queue/${item.entry_id}`} className="button primary">
+                          <Ticket size={16} /> Live Boarding Pass & QR
+                        </Link>
+                        {item.latitude && item.longitude && (
+                          <button
+                            type="button"
+                            className="button secondary"
+                            onClick={() => openMapNavigation(item.latitude, item.longitude, item.business_address, item.business_name)}
+                          >
+                            <Navigation size={15} /> Get Directions
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="button ghost danger-text"
+                          onClick={() => setCancelModal({ open: true, entryId: item.entry_id })}
+                        >
+                          <XCircle size={15} /> Leave Queue
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : !loading && (
+              <div className="empty-queue-hero-card">
+                <div className="empty-queue-icon">
+                  <Ticket size={28} />
+                </div>
+                <div className="empty-queue-content">
+                  <h3>No live queue token active right now</h3>
+                  <p>You have upcoming appointments below, or you can join a same-day queue remotely whenever you&apos;re ready.</p>
+                  <Link to="/customer/businesses" className="button primary small">
+                    <Building2 size={16} /> Explore Businesses & Join
+                  </Link>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </section>
 
@@ -622,6 +670,28 @@ export function CustomerHistory({ type }) {
 
   return (
     <CustomerShell title={title} subtitle={subtitle}>
+      {type === 'appointments' && rows.length > 0 && (
+        <div className="appointments-summary-strip" role="tablist" aria-label="Filter appointments by status">
+          <button
+            type="button"
+            className={`summary-filter-pill ${filter === '' ? 'active' : ''}`}
+            onClick={() => setFilter('')}
+          >
+            All ({rows.length})
+          </button>
+          {statuses.map((st) => (
+            <button
+              key={st}
+              type="button"
+              className={`summary-filter-pill ${filter === st ? 'active' : ''}`}
+              onClick={() => setFilter(st)}
+            >
+              {st} ({rows.filter((r) => r.status === st).length})
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Search + Filter controls */}
       <div className="toolbar-panel">
         <input

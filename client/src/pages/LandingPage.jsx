@@ -1,27 +1,127 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, BadgeCheck, BellRing, BriefcaseBusiness, Building2,
-  CalendarCheck, CheckCircle2, Clock3, HelpCircle, LineChart,
-  MapPin, Navigation, ShieldCheck, Smartphone, Ticket, UsersRound,
-  Sparkles, Compass, Check
+  ArrowRight,
+  BellRing,
+  Building2,
+  CalendarCheck,
+  CheckCircle2,
+  Clock3,
+  Compass,
+  GitBranch,
+  Layers,
+  MapPin,
+  Navigation,
+  ShieldCheck,
+  SlidersHorizontal,
+  Smartphone,
+  Ticket,
+  Timer
 } from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
 import Logo from '../components/Logo.jsx';
 
-const businessTypes = [
-  'Clinics', 'Hospitals', 'Restaurants', 'Banks', 'Salons',
-  'Government Offices', 'Service Centers'
+const valuePillars = [
+  {
+    icon: <Clock3 size={20} />,
+    title: 'No physical waiting',
+    text: 'Check in remotely from home, the office, or en route instead of sitting in crowded waiting rooms.'
+  },
+  {
+    icon: <Smartphone size={20} />,
+    title: 'Real-time queue tracking',
+    text: 'Follow currently serving tokens, exact people ahead, and live progress from any browser.'
+  },
+  {
+    icon: <CalendarCheck size={20} />,
+    title: 'Smart appointment booking',
+    text: 'Reserve specific time slots for upcoming visits alongside same-day virtual queue check-ins.'
+  },
+  {
+    icon: <GitBranch size={20} />,
+    title: 'Multi-branch support',
+    text: 'Compare congestion across nearby sibling locations and switch to a faster branch effortlessly.'
+  },
+  {
+    icon: <Timer size={20} />,
+    title: 'Better time management',
+    text: 'Arrive just before your turn is called with dynamic waiting estimates powered by real throughput.'
+  }
 ];
 
-const faqs = [
-  ['Is QueLess only for appointments?', 'No. Customers can book scheduled appointments or join an active live queue remotely for the same day.'],
-  ['How is wait time calculated?', 'The platform multiplies people ahead by the service average duration and improves estimates dynamically using completed service history.'],
-  ['Can staff add offline customers?', 'Yes. Walk-in visitors can be added by staff directly from the operational desk and managed in the same queue.']
+const howItWorksSteps = [
+  {
+    step: '01',
+    icon: <Compass size={20} />,
+    title: 'Explore Businesses',
+    text: 'Search verified clinics, banks, salons, and service desks by category, proximity, and live queue load.'
+  },
+  {
+    step: '02',
+    icon: <Ticket size={20} />,
+    title: 'Join a Queue or Book an Appointment',
+    text: 'Pick a service and claim an instant digital token for today or reserve a scheduled time slot.'
+  },
+  {
+    step: '03',
+    icon: <BellRing size={20} />,
+    title: 'Track Your Token in Real Time',
+    text: 'Watch the active counter advance, check people ahead, and keep your digital boarding pass ready.'
+  },
+  {
+    step: '04',
+    icon: <Navigation size={20} />,
+    title: 'Arrive When Your Turn Is Near',
+    text: 'Use turn-by-turn branch directions and walk straight to the counter right as your token is called.'
+  }
+];
+
+const coreCapabilities = [
+  {
+    icon: <Layers size={20} />,
+    title: 'Live Queue Management',
+    text: 'Unified virtual and walk-in queues synchronized across customer portals, staff desks, and lobby displays.'
+  },
+  {
+    icon: <CalendarCheck size={20} />,
+    title: 'Smart Appointment Booking',
+    text: 'Date and time slot scheduling backed by MySQL persistence, duplicate checks, and instant confirmation.'
+  },
+  {
+    icon: <Ticket size={20} />,
+    title: 'Real-Time Token Tracking',
+    text: 'Shareable digital boarding passes with QR gate verification, live counter state, and one-tap cancellation.'
+  },
+  {
+    icon: <Building2 size={20} />,
+    title: 'Multi-Branch Management',
+    text: 'Branch-level coordinates, service catalogs, and smart recommendations when one location gets busy.'
+  },
+  {
+    icon: <SlidersHorizontal size={20} />,
+    title: 'Staff Queue Controls',
+    text: 'Call Next, Complete, Skip, Re-queue, Pause Queue, and walk-in registration with strict state guardrails.'
+  },
+  {
+    icon: <Timer size={20} />,
+    title: 'Waiting-Time Estimation',
+    text: 'Dynamic turnaround estimates combining people ahead with historical service completion speeds.'
+  }
+];
+
+const businessSectors = [
+  'Clinics',
+  'Hospitals',
+  'Banks',
+  'Salons & Wellness',
+  'Restaurants',
+  'Government Offices',
+  'Service Centers'
 ];
 
 export default function LandingPage() {
   const location = useLocation();
+  const mainRef = useRef(null);
 
   useEffect(() => {
     if (location.state?.scrollTo) {
@@ -37,202 +137,295 @@ export default function LandingPage() {
     }
   }, [location]);
 
+  useEffect(() => {
+    const sections = mainRef.current?.querySelectorAll('.reveal-section');
+    if (!sections?.length) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      sections.forEach((s) => s.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <PublicNav />
-      <main>
+      <main className="landing-main page-transition-in" ref={mainRef}>
         {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-copy">
-            <span className="eyebrow">
-              <Sparkles size={14} /> Next-Generation Queue Intelligence
-            </span>
-            <h1>QueLess</h1>
-            <p className="hero-tagline">Never wait in physical lines again. Join from anywhere.</p>
+            <span className="eyebrow">DIGITAL QUEUE MANAGEMENT</span>
+            <h1>Your Time Matters. Not The Queue.</h1>
             <p className="hero-text">
-              QueLess transforms tedious waiting rooms into calm, virtual experiences. Browse verified businesses, secure a live token remotely, monitor queue progress in real-time, and arrive right when your turn is called.
+              QueLess replaces crowded waiting rooms with calm, predictable digital check-ins. Explore verified local businesses, join active queues or reserve appointments remotely, and arrive right when your counter is ready.
             </p>
             <div className="hero-actions">
-              <Link className="button" to="/businesses">
-                Explore Businesses <ArrowRight size={18} />
+              <Link className="button hero-btn-primary" to="/businesses">
+                <span>Explore Businesses</span>
+                <ArrowRight size={18} />
               </Link>
-              <Link className="button secondary" to="/login">
-                Customer Login
+              <Link className="button secondary hero-btn-secondary" to="/signup">
+                Get Started
               </Link>
-              <Link className="button ghost" to="/signup">
-                Sign Up
-              </Link>
+            </div>
+
+            <div className="hero-trust-row">
+              <span className="hero-trust-item">
+                <CheckCircle2 size={16} /> Live counter synchronization
+              </span>
+              <span className="hero-trust-item">
+                <MapPin size={16} /> Branch wait comparison
+              </span>
+              <span className="hero-trust-item">
+                <ShieldCheck size={16} /> Role-separated portals
+              </span>
             </div>
           </div>
 
-          {/* Illustrative Product Preview Card (Sample presentation flow, no personal user data) */}
-          <div className="hero-panel" aria-label="Illustrative live queue product preview">
-            <div className="panel-top">
-              <span>Apex Health Clinic &bull; Main Branch</span>
-              <strong className="preview-live-badge"><span className="pulse-dot" /> Live Demo Flow</strong>
+          {/* Custom Live Queue Product Showcase */}
+          <div className="hero-showcase-wrapper" aria-label="Sample queue showcase">
+            <div className="hero-showcase-card">
+              <div className="showcase-header">
+                <div>
+                  <span className="showcase-branch-tag">Illustrative Live Queue</span>
+                  <h2 className="showcase-branch-name">Apex Health Clinic &bull; Main Branch</h2>
+                </div>
+                <span className="showcase-live-status">
+                  <span className="live-pulse-dot" /> Active Flow
+                </span>
+              </div>
+
+              <div className="showcase-token-band">
+                <div>
+                  <span className="showcase-token-label">Customer Token</span>
+                  <div className="showcase-token-value">#47</div>
+                </div>
+                <div className="showcase-serving-box">
+                  <span className="showcase-token-label">Currently Serving</span>
+                  <div className="showcase-serving-value">#39</div>
+                </div>
+              </div>
+
+              <div className="showcase-metrics-pair">
+                <div className="showcase-metric-tile">
+                  <span>People Ahead</span>
+                  <strong>7 visitors</strong>
+                </div>
+                <div className="showcase-metric-tile">
+                  <span>Estimated Wait</span>
+                  <strong>~28 min</strong>
+                </div>
+              </div>
+
+              <div className="showcase-progress-block">
+                <div className="showcase-progress-meta">
+                  <span>Queue Progress</span>
+                  <strong>72% toward your turn</strong>
+                </div>
+                <div className="progress-track">
+                  <span style={{ width: '72%' }} />
+                </div>
+              </div>
+
+              <div className="showcase-caption-bar">
+                <span>General Consultation &bull; Counter 02</span>
+                <span>Sample UI Showcase</span>
+              </div>
             </div>
-            <div className="token-grid">
-              <div><span>Sample Token</span><strong>#47</strong></div>
-              <div><span>Now Serving</span><strong>#39</strong></div>
-              <div><span>People Ahead</span><strong>7</strong></div>
-              <div><span>Estimated Wait</span><strong>~35 min</strong></div>
+          </div>
+        </section>
+
+        {/* Value Proposition Section */}
+        <section className="landing-section reveal-section is-visible">
+          <div className="landing-section-inner value-prop-grid">
+            <div className="value-prop-copy">
+              <span className="eyebrow">Why QueLess</span>
+              <h2>Waiting rooms shouldn&apos;t dictate your schedule.</h2>
+              <p>
+                Whether visiting a clinic, bank, salon, or public service center, blind waiting wastes hours every week. QueLess gives both visitors and staff clear visibility from check-in to completion.
+              </p>
+
+              <div className="value-illustration-card" aria-hidden="true">
+                <svg viewBox="0 0 360 150" width="100%" height="150" fill="none">
+                  <rect x="8" y="16" width="96" height="118" rx="14" fill="#101E19" stroke="#344B3E" strokeWidth="1.5" />
+                  <circle cx="56" cy="52" r="16" fill="#203C31" stroke="#A6B89A" strokeWidth="1.5" />
+                  <path d="M56 44V52L62 56" stroke="#A6B89A" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="26" y="84" width="60" height="8" rx="4" fill="#456454" />
+                  <rect x="34" y="102" width="44" height="6" rx="3" fill="#344B3E" />
+
+                  <path d="M114 75H142" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
+                  <circle cx="128" cy="75" r="4" fill="#A6B89A" />
+
+                  <rect x="148" y="16" width="104" height="118" rx="14" fill="#101E19" stroke="#A6B89A" strokeWidth="1.5" />
+                  <text x="200" y="54" textAnchor="middle" fill="#D9D0B8" fontSize="11" fontFamily="Inter, sans-serif">TOKEN</text>
+                  <text x="200" y="84" textAnchor="middle" fill="#F5F0E6" fontSize="26" fontWeight="800" fontFamily="Manrope, sans-serif">#47</text>
+                  <rect x="168" y="102" width="64" height="8" rx="4" fill="#A6B89A" />
+
+                  <path d="M262 75H286" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
+
+                  <rect x="290" y="34" width="62" height="82" rx="14" fill="#101E19" stroke="#344B3E" strokeWidth="1.5" />
+                  <path d="M312 75L319 82L332 67" stroke="#A6B89A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <p className="value-illustration-caption">
+                  Join remotely, follow live counter updates, and walk in only when your turn approaches.
+                </p>
+              </div>
             </div>
-            <div className="progress-track"><span style={{ width: '68%' }} /></div>
-            <p className="approach-note">Digital Boarding Pass &bull; Live Turn Updates</p>
+
+            <div className="value-pillars-list">
+              {valuePillars.map((pillar) => (
+                <article className="value-pillar-row" key={pillar.title}>
+                  <div className="value-pillar-icon">{pillar.icon}</div>
+                  <div>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Public Stat Highlights */}
-        <section className="stats-strip" aria-label="Platform Architecture">
-          <Stat value="Real-Time" label="Instant counter synchronization via MySQL" />
-          <Stat value="Multi-Branch" label="Cross-branch queue load balancing" />
-          <Stat value="Smart GPS" label="Accurate distance and turn estimates" />
-        </section>
+        {/* How It Works — 4 Steps */}
+        <section className="landing-section how-section-bg reveal-section" id="how-it-works">
+          <div className="landing-section-inner">
+            <div className="section-intro">
+              <span className="eyebrow">How It Works</span>
+              <h2>Four calm steps from discovery to service.</h2>
+              <p>Designed to feel effortless for first-time visitors while giving businesses precise counter control.</p>
+            </div>
 
-        {/* The Problem Section */}
-        <section className="section-grid">
-          <div>
-            <span className="eyebrow">The Challenge</span>
-            <h2>Physical queues waste precious time when waiting is invisible.</h2>
-          </div>
-          <div className="feature-list">
-            <Feature
-              icon={<Clock3 />}
-              title="Blind Waiting"
-              text="Customers stand in line with zero clarity on how many people are ahead or how fast the counter is moving."
-            />
-            <Feature
-              icon={<MapPin />}
-              title="Physical Congestion"
-              text="Patients, banking clients, and diners are forced to crowd lobbies instead of spending time productively."
-            />
-            <Feature
-              icon={<LineChart />}
-              title="Lack of Intelligence"
-              text="Traditional waiting rooms fail to leverage historical throughput data to balance branch workloads."
-            />
+            <div className="how-steps-grid">
+              {howItWorksSteps.map((item) => (
+                <article className="how-step-card" key={item.step}>
+                  <div className="how-step-top">
+                    <span className="how-step-num">Step {item.step}</span>
+                    <span className="how-step-icon">{item.icon}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* How It Works Section */}
-        <section className="how-section" id="how-it-works">
-          <span className="eyebrow">Seamless Flow</span>
-          <h2>How QueLess Works</h2>
-          <div className="flow-strip" aria-label="Queue journey">
-            <FlowStep icon={<Compass />} label="1. Find Branch" />
-            <FlowStep icon={<Ticket />} label="2. Join Line" />
-            <FlowStep icon={<LineChart />} label="3. Track Token" />
-            <FlowStep icon={<Navigation />} label="4. Arrive On Time" />
-            <FlowStep icon={<CheckCircle2 />} label="5. Get Served" />
-          </div>
-          <div className="steps">
-            <Feature
-              icon={<Smartphone />}
-              title="Search & Compare"
-              text="Explore nearby clinics, banks, salons, and offices. Compare live wait times and available service desks."
-            />
-            <Feature
-              icon={<BadgeCheck />}
-              title="Remote Token Generation"
-              text="Join today's active line or book future appointments. Receive an instant digital boarding pass with validation QR."
-            />
-            <Feature
-              icon={<ShieldCheck />}
-              title="Unified Counter Management"
-              text="Staff call next, complete consultations, skip absentees, and manage walk-ins from one dedicated dashboard."
-            />
+        {/* Core Features Section */}
+        <section className="landing-section reveal-section">
+          <div className="landing-section-inner">
+            <div className="section-intro">
+              <span className="eyebrow">Platform Capabilities</span>
+              <h2>Built for modern customer &amp; staff operations.</h2>
+              <p>Every workflow is backed by structured token ordering, real database persistence, and live state updates.</p>
+            </div>
+
+            <div className="capabilities-grid">
+              {coreCapabilities.map((item) => (
+                <article className="capability-card" key={item.title}>
+                  <div className="capability-icon">{item.icon}</div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="sectors-band" aria-label="Supported industries">
+              <span className="sectors-band-label">Trusted Across High-Traffic Environments</span>
+              <div className="sectors-band-items">
+                {businessSectors.map((sector) => (
+                  <span className="sector-pill" key={sector}>{sector}</span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="benefits-section">
-          <div>
-            <span className="eyebrow">For Customers</span>
-            <h2>Arrive closer to your turn.</h2>
+        {/* Final CTA Section */}
+        <section className="cta-editorial-section reveal-section">
+          <div className="cta-editorial-card">
+            <span className="eyebrow">Get Started Today</span>
+            <h2>Ready to leave physical queues behind?</h2>
             <p>
-              Monitor your token from your phone, see exact people ahead, receive notifications, and head over when it’s genuinely your turn.
+              Browse nearby service locations, generate your first live digital token, or onboard your counter team in minutes.
             </p>
-          </div>
-          <div>
-            <span className="eyebrow">For Businesses</span>
-            <h2>Calm lobbies, organized counters.</h2>
-            <p>
-              Keep counter staff focused on serving customers while our algorithmic queue engine manages flow, walk-ins, and scheduling.
-            </p>
-          </div>
-        </section>
-
-        {/* Industry Strip */}
-        <section className="business-strip">
-          <Building2 />
-          <div>
-            <h2>Designed for high-traffic service environments</h2>
-            <p>{businessTypes.join(' • ')}</p>
-          </div>
-        </section>
-
-        {/* FAQ Section */}
-        <section className="faq-section">
-          <span className="eyebrow">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-          <div className="faq-grid">
-            {faqs.map(([question, answer]) => (
-              <article className="faq-card" key={question}>
-                <HelpCircle />
-                <h3>{question}</h3>
-                <p>{answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="cta-section">
-          <BriefcaseBusiness />
-          <h2>Ready to streamline your queue experience?</h2>
-          <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <Link className="button" to="/businesses">
-              Explore Businesses <ArrowRight size={18} />
-            </Link>
-            <Link className="button secondary" to="/signup">
-              Create Free Account
-            </Link>
+            <div className="hero-actions" style={{ justifyContent: 'center' }}>
+              <Link className="button hero-btn-primary" to="/businesses">
+                <span>Explore Businesses</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link className="button secondary hero-btn-secondary" to="/signup">
+                Create Free Account
+              </Link>
+              <Link className="button ghost hero-btn-secondary" to="/staff/login">
+                Staff Portal
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <Logo />
-        <p>QueLess &bull; Modern Queue Management &amp; Service Scheduling System</p>
+      {/* Multi-Column Footer */}
+      <footer className="site-footer-grid-wrap">
+        <div className="site-footer-columns">
+          <div className="footer-brand-col">
+            <Logo />
+            <p>
+              Intelligent virtual queueing and appointment orchestration designed for calmer lobbies and respectful time management.
+            </p>
+          </div>
+
+          <div className="footer-col">
+            <h4>Platform</h4>
+            <ul>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/businesses">Explore Businesses</Link></li>
+              <li><Link to="/" state={{ scrollTo: 'how-it-works' }}>How It Works</Link></li>
+              <li><Link to="/about">About Platform</Link></li>
+              <li><Link to="/portfolio">Portfolio</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Customers</h4>
+            <ul>
+              <li><Link to="/login">Customer Login</Link></li>
+              <li><Link to="/signup">Create Account</Link></li>
+              <li><Link to="/businesses">Join Live Queue</Link></li>
+              <li><Link to="/businesses">Book Appointment</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Staff &amp; Contact</h4>
+            <ul>
+              <li><Link to="/staff/login">Staff Login</Link></li>
+              <li><Link to="/staff/signup">Register Business</Link></li>
+              <li className="footer-contact-line">support@queless.app</li>
+              <li className="footer-contact-line">Mon–Sat &bull; 8:00 AM – 8:00 PM</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom-bar">
+          <span>&copy; {new Date().getFullYear()} QueLess Queue Intelligence.</span>
+          <span>Forest Editorial Design &bull; React, Express &amp; MySQL</span>
+        </div>
       </footer>
     </>
-  );
-}
-
-function Stat({ value, label }) {
-  return (
-    <article>
-      <strong>{value}</strong>
-      <span>{label}</span>
-    </article>
-  );
-}
-
-function FlowStep({ icon, label }) {
-  return (
-    <article>
-      <span>{icon}</span>
-      <strong>{label}</strong>
-    </article>
-  );
-}
-
-function Feature({ icon, title, text }) {
-  return (
-    <article className="feature-card">
-      <span>{icon}</span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </article>
   );
 }

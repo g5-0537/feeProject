@@ -44,7 +44,7 @@ function downloadCSV(filename, data) {
   document.body.removeChild(link);
 }
 
-function StaffShell({ children, title = 'Staff Command Center', subtitle }) {
+function StaffShell({ children, title = 'Staff Command Center', subtitle, actions }) {
   const navigate = useNavigate();
   const { staff, logoutStaff } = useAuth();
   return (
@@ -52,6 +52,7 @@ function StaffShell({ children, title = 'Staff Command Center', subtitle }) {
       title={title}
       subtitle={subtitle || `${staff?.business_name || 'Business'} Operational Queue Desk`}
       links={staffLinks}
+      actions={actions}
       onLogout={() => {
         navigate('/', { replace: true });
         setTimeout(() => logoutStaff(), 50);
@@ -68,6 +69,11 @@ export function StaffDashboard() {
   const [notice, setNotice] = useState('');
   const [isPaused, setIsPaused] = useState(false);
   const businessId = staff?.business_id || 1;
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const staffFirstName = staff?.name ? staff.name.split(' ')[0] : 'Team';
+  const branchName = data.branch?.name || staff?.business_name || 'Branch Desk';
 
   async function load() {
     try {
@@ -103,18 +109,28 @@ export function StaffDashboard() {
   const nextWaiting = data.queue?.find((q) => ['Waiting', 'Approaching'].includes(q.status));
   const currentServing = data.queue?.find((q) => q.status === 'Now Serving');
 
+  const quickNavAction = (
+    <Link to="/staff/queue" className="button primary small">
+      <ClipboardList size={15} /> Live Queue Desk
+    </Link>
+  );
+
   return (
-    <StaffShell>
+    <StaffShell
+      title={`${greeting}, ${staffFirstName}.`}
+      subtitle={`${branchName} • Operational Queue Overview`}
+      actions={quickNavAction}
+    >
       {notice && <p className="soft-alert">{notice}</p>}
 
       {/* Operational Quick Command Bar */}
-      <div className="toolbar-panel staff-quick-bar">
+      <div className="staff-command-banner page-transition-in">
         <div className="staff-status-indicators">
           <span className={`queue-status-tag ${isPaused ? 'paused' : 'active'}`}>
             <span className="dot" /> {isPaused ? 'Queue Paused' : 'Queue Active'}
           </span>
           <span className="branch-id-tag">
-            <Building size={14} /> {data.branch?.name || staff?.business_name}
+            <Building size={14} /> {branchName}
           </span>
         </div>
 
