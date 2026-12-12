@@ -41,6 +41,9 @@ export async function apiRequest(path, options = {}) {
     if (err instanceof ApiError) {
       throw err;
     }
+    if (path.startsWith('/auth/')) {
+      throw new ApiError('The authentication service is unavailable. Check your connection and try again.', 0);
+    }
     // If it's a network/connection failure (e.g. Failed to fetch on GitHub Pages / offline backend), fall back to in-browser mock
     console.warn(`[QueLess API] Network error connecting to ${API_BASE}${path}. Switching to in-browser Mock DB engine.`, err);
     return await handleMockRequest(path, options);

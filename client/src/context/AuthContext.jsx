@@ -20,15 +20,10 @@ function parseJwtPayload(token) {
   }
 }
 
-export function isValidTokenForRole(token, expectedRole, { allowMockToken = false } = {}) {
+export function isValidTokenForRole(token, expectedRole) {
   if (!token || typeof token !== 'string') return false;
   const trimmed = token.trim();
   if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return false;
-
-  if (allowMockToken) {
-    if (expectedRole === 'customer' && trimmed === 'mock-customer-jwt-token') return true;
-    if (expectedRole === 'staff' && trimmed === 'mock-staff-jwt-token') return true;
-  }
 
   const payload = parseJwtPayload(trimmed);
   if (!payload || payload.type !== expectedRole) return false;
@@ -184,10 +179,10 @@ export function AuthProvider({ children }) {
   }, [logoutCustomer, logoutStaff]);
 
   const isCustomerAuthenticated = Boolean(
-    customer && isValidTokenForRole(localStorage.getItem('queless_customer_token'), 'customer', { allowMockToken: true })
+    customer && isValidTokenForRole(localStorage.getItem('queless_customer_token'), 'customer')
   );
   const isStaffAuthenticated = Boolean(
-    staff && isValidTokenForRole(localStorage.getItem('queless_staff_token'), 'staff', { allowMockToken: true })
+    staff && isValidTokenForRole(localStorage.getItem('queless_staff_token'), 'staff')
   );
 
   const value = useMemo(() => ({

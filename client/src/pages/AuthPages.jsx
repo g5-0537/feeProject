@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft, CheckCircle2, AlertCircle, Info, Building2, Clock3, Ticket, ShieldCheck, SlidersHorizontal, CalendarCheck } from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
 import Logo from '../components/Logo.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { isValidTokenForRole, useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { apiRequest } from '../services/api.js';
 import { useFormValidation } from '../hooks/useFormValidation.js';
@@ -165,19 +165,27 @@ function AuthForm({ mode, eyebrow, title, subtitle, buttonText }) {
 
       const { confirmPassword, ...payload } = form;
       const data = await apiRequest(endpoint, { method: 'POST', body: payload, staff: isStaff });
+
+      const account = isStaff ? data?.staff : data?.user;
+      const expectedRole = isStaff ? 'staff' : 'customer';
+      if (!account?.email || !isValidTokenForRole(data?.token, expectedRole)) {
+        throw new Error('Authentication could not be completed. Please try again.');
+      }
+
+      if (isStaff) {
+        saveStaff(data);
+      } else {
+        saveCustomer(data);
+      }
+
       setSuccess('Success! Redirecting to your dashboard...');
       toast.success(isSignup ? 'Account created successfully! Welcome to QueLess.' : 'Login successful! Redirecting...');
-      
-      setTimeout(() => {
-        const fromPath = location.state?.from?.pathname;
-        if (isStaff) {
-          saveStaff(data);
-          navigate(fromPath || '/staff/dashboard', { replace: true });
-        } else {
-          saveCustomer(data);
-          navigate(fromPath || '/customer/dashboard', { replace: true });
-        }
-      }, 400);
+
+      const fromPath = location.state?.from?.pathname;
+      const dashboardPath = isStaff ? '/staff/dashboard' : '/customer/dashboard';
+      const rolePrefix = isStaff ? '/staff/' : '/customer/';
+      const nextPath = fromPath?.startsWith(rolePrefix) ? fromPath : dashboardPath;
+      navigate(nextPath, { replace: true });
     } catch (err) {
       const msg = err.message || 'Authentication failed. Please check your credentials.';
       setError(msg);
