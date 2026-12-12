@@ -170,7 +170,7 @@ export default function LandingPage() {
         <section className="hero-section">
           <div className="hero-copy">
             <span className="eyebrow">DIGITAL QUEUE MANAGEMENT</span>
-            <h1>Your Time Matters. Not The Queue.</h1>
+            <h1><span className="editorial-serif">Your Time</span> Matters. Not The <span className="editorial-strike">Queue</span>.</h1>
             <p className="hero-text">
               QueLess replaces crowded waiting rooms with calm, predictable digital check-ins. Explore verified local businesses, join active queues or reserve appointments remotely, and arrive right when your counter is ready.
             </p>
@@ -255,7 +255,7 @@ export default function LandingPage() {
           <div className="landing-section-inner value-prop-grid">
             <div className="value-prop-copy">
               <span className="eyebrow">Why QueLess</span>
-              <h2>Waiting rooms shouldn&apos;t dictate your schedule.</h2>
+              <h2>Waiting rooms shouldn&apos;t dictate <span className="editorial-serif">your schedule.</span></h2>
               <p>
                 Whether visiting a clinic, bank, salon, or public service center, blind waiting wastes hours every week. QueLess gives both visitors and staff clear visibility from check-in to completion.
               </p>
@@ -306,7 +306,7 @@ export default function LandingPage() {
           <div className="landing-section-inner">
             <div className="section-intro">
               <span className="eyebrow">How It Works</span>
-              <h2>Four calm steps from discovery to service.</h2>
+              <h2>Four calm steps from <span className="editorial-serif">discovery</span> to service.</h2>
               <p>Designed to feel effortless for first-time visitors while giving businesses precise counter control.</p>
             </div>
 
@@ -359,7 +359,7 @@ export default function LandingPage() {
         <section className="cta-editorial-section reveal-section">
           <div className="cta-editorial-card">
             <span className="eyebrow">Get Started Today</span>
-            <h2>Ready to leave physical queues behind?</h2>
+            <h2>Ready to leave physical <span className="editorial-serif">queues</span> behind?</h2>
             <p>
               Browse nearby service locations, generate your first live digital token, or onboard your counter team in minutes.
             </p>
@@ -396,7 +396,6 @@ export default function LandingPage() {
               <li><Link to="/businesses">Explore Businesses</Link></li>
               <li><Link to="/" state={{ scrollTo: 'how-it-works' }}>How It Works</Link></li>
               <li><Link to="/about">About Platform</Link></li>
-              <li><Link to="/portfolio">Portfolio</Link></li>
             </ul>
           </div>
 

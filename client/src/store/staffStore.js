@@ -1,6 +1,6 @@
 /**
  * staffStore — Zustand store for the entire Staff Dashboard state.
- * Demonstrates: Intro to Zustand / Redux Toolkit (Syllabus Topics 49-54)
+ * Staff queue and dashboard state store.
  *              Global vs Local State, State architecture in React apps
  *
  * All staff state lives here — queue rows, summary stats, branch info, pause state.

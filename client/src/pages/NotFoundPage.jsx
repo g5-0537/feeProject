@@ -1,6 +1,6 @@
 /**
  * NotFoundPage — 404 page for unmatched routes.
- * Demonstrates: Multi-page SPA design, Navigation layout (Syllabus Topics 43-48)
+ * Provides recovery navigation for unmatched routes.
  * Replaces the silent redirect to "/" that existed before.
  */
 import { Link, useNavigate } from 'react-router-dom';

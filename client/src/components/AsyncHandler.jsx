@@ -8,7 +8,7 @@ import { Loader2, AlertCircle, RefreshCw, Inbox } from 'lucide-react';
  * 3. Empty data state (with clean message)
  * 4. Success state (renders children)
  *
- * Aligned with React Syllabus: "Async state and loading/error handling".
+ * Shared async loading, error, and empty states.
  */
 export default function AsyncHandler({
   loading = false,

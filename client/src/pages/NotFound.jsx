@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Compass, Home, ArrowLeft, Building2, LayoutDashboard, HelpCircle } from 'lucide-react';
+import { Compass, Home, ArrowLeft, Building2 } from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
 
 /**
@@ -39,9 +39,6 @@ export default function NotFound() {
             </Link>
             <Link to="/businesses" className="button secondary small">
               <Building2 size={16} /> Search Branches
-            </Link>
-            <Link to="/portfolio" className="button outline small">
-              <HelpCircle size={16} /> Student Portfolio
             </Link>
           </div>
         </div>

@@ -5,8 +5,7 @@ import Modal from './Modal.jsx';
 
 /**
  * DemoBanner Component
- * Fulfills syllabus requirement for honesty in persistence:
- * Clearly distinguishes live MySQL backend connection from offline in-browser reactive database.
+ * Clearly distinguishes the live MySQL backend from the offline in-browser database.
  */
 export default function DemoBanner() {
   const [dbStatus, setDbStatus] = useState({

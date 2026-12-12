@@ -1,6 +1,5 @@
 /**
- * AboutPage — Project showcase / tech stack page.
- * Demonstrates: Multi-page SPA design, Navigation layout (Syllabus Topics 43-48)
+ * AboutPage — QueLess product and technology overview.
  * Route: /about
  */
 import { Link } from 'react-router-dom';
@@ -38,14 +37,6 @@ const features = [
   'Audio token announcements for staff counter',
 ];
 
-const syllabusCoverage = [
-  { topics: '43–48', name: 'Navigation & Multi-page SPA', evidence: 'React Router v7, 15+ routes, protected routes, nested layouts, breadcrumbs, 404 page' },
-  { topics: '49–54', name: 'Context API & State Architecture', evidence: 'AuthContext, ThemeContext, ToastContext, QueueContext, Zustand staffStore, global vs local state' },
-  { topics: '55–60', name: 'Form Handling & Validation', evidence: 'Shared useFormValidation rules for authentication, appointments, staff branch settings and walk-ins; reusable FormField supports inputs, selects and text areas' },
-  { topics: '61–66', name: 'Modal, Tabs, Toast, Search/Filter/Sort', evidence: 'Modal replaces confirm(), Tabs on dashboards, global Toast system, useTableControls hook' },
-  { topics: '67–72', name: 'REST APIs, Pagination, Debounce, CRUD', evidence: 'fetch-based REST client with visible mock mode, retry and abort handling; paginated and infinite-scroll history, debounced search; queue, service and branch create/read/update/cancel flows' },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -63,8 +54,6 @@ export default function AboutPage() {
             <h1 className="about-title">QueLess</h1>
             <p className="about-subtitle">Digital Queue Management System</p>
             <div className="about-meta-chips">
-              <span className="about-chip">25CSE0203 — Front End Engineering-II</span>
-              <span className="about-chip">Chitkara University</span>
               <span className="about-chip">React 19 + Vite</span>
             </div>
           </div>
@@ -77,22 +66,6 @@ export default function AboutPage() {
           sophisticated in-browser mock database that simulates a MySQL-backed REST API —
           making it fully interactive without a live backend.
         </p>
-
-        {/* Syllabus Coverage */}
-        <section className="about-section">
-          <h2>📚 Syllabus Coverage</h2>
-          <div className="syllabus-grid">
-            {syllabusCoverage.map((item) => (
-              <div className="syllabus-card" key={item.topics}>
-                <div className="syllabus-card-header">
-                  <span className="syllabus-topics-badge">Topics {item.topics}</span>
-                  <strong>{item.name}</strong>
-                </div>
-                <p>{item.evidence}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* Tech Stack */}
         <section className="about-section">

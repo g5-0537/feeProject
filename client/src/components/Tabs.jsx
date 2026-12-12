@@ -1,6 +1,6 @@
 /**
  * Tabs — Reusable tab strip component with optional badge counts.
- * Demonstrates: Tabs (Syllabus Topics 61-66)
+ * Shared tab navigation component.
  *
  * Usage:
  *   const [tab, setTab] = useState('queue');

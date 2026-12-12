@@ -7,7 +7,7 @@ const STORAGE_KEY = 'queless_service_cart_v1';
 
 /**
  * Service Cart / Booking Basket Context
- * Fulfills syllabus requirement: "Mini project: shopping cart or dashboard".
+ * Shares booking basket state across the app.
  * Demonstrates:
  * - Global Cart State via Context API
  * - LocalStorage persistence for cart items

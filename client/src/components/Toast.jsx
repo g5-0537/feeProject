@@ -1,6 +1,6 @@
 /**
  * Toast — Individual toast notification component.
- * Demonstrates: Toast notifications (Syllabus Topics 61-66)
+ * Shared toast notifications.
  * Types: 'success' | 'error' | 'info' | 'warning'
  */
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';

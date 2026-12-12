@@ -1,6 +1,6 @@
 /**
  * useTableControls — Combined search + filter + sort state for tables.
- * Demonstrates: Search, filter, sort patterns (Syllabus Topics 61-66)
+ * Shared search, filter, and sort state for tables.
  *
  * @param {Array} data - Raw data array
  * @param {Object} config - { searchFields: string[], filterField?: string }

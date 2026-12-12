@@ -1,6 +1,6 @@
 /**
  * useDebounce — Delays updating a value until the user has stopped changing it.
- * Demonstrates: Debounce pattern (Syllabus Topics 67-72)
+ * Delays rapidly changing input values.
  *
  * @param {*} value - The value to debounce
  * @param {number} delay - Milliseconds to wait (default 400ms)

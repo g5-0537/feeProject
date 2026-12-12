@@ -10,7 +10,7 @@ import { useToast } from '../context/ToastContext.jsx';
 /**
  * BookingCartDrawer Component
  * Interactive Slide-out Cart for Multi-Service Queue Bookings.
- * Maps to syllabus: "Mini project: shopping cart or dashboard".
+ * Provides the multi-service booking basket experience.
  */
 export default function BookingCartDrawer() {
   const { items, isOpen, closeCart, removeFromCart, clearCart, totalDuration, totalPrice } = useCart();

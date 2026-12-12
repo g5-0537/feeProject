@@ -1,6 +1,6 @@
 /**
  * FormField — Reusable labeled input component with error/hint display.
- * Demonstrates: Reusable input components (Syllabus Topics 55-60)
+ * Shared reusable input component.
  */
 export default function FormField({ label, id, error, helperText, as: Tag = 'input', children, required, ...inputProps }) {
   return (

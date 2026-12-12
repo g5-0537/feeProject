@@ -1,6 +1,6 @@
 /**
  * SkeletonRow — Animated loading placeholder for table rows.
- * Demonstrates: Loading states (Syllabus Topics 67-72)
+ * Shared loading skeletons for tables and cards.
  */
 export function SkeletonRow({ cols = 5 }) {
   return (

@@ -1,6 +1,6 @@
 /**
  * usePagination — Pagination state + data slicing hook.
- * Demonstrates: Pagination (Syllabus Topics 67-72)
+ * Shared pagination state and page controls.
  *
  * @param {Array} data - Full data array
  * @param {number} pageSize - Rows per page (default 10)

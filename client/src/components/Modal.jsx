@@ -1,6 +1,6 @@
 /**
  * Modal — Reusable confirm/dialog modal component.
- * Demonstrates: Modal (Syllabus Topics 61-66)
+ * Shared confirmation and information modal.
  * Replaces browser confirm() which blocks the JS thread and cannot be styled.
  */
 import { useEffect } from 'react';

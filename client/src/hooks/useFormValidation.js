@@ -1,6 +1,6 @@
 /**
  * useFormValidation — Form validation logic as a reusable hook.
- * Demonstrates: Validation strategies (Syllabus Topics 55-60)
+ * Shared form validation helpers.
  *
  * @param {Object} rules - Field validation rules map
  * @returns {{ errors, validate, clearErrors, clearField }}

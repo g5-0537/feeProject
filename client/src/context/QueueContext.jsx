@@ -1,6 +1,6 @@
 /**
  * QueueContext — Global queue state for customer side.
- * Demonstrates: Global vs Local State, Context API (Syllabus Topics 49-54)
+ * Shares queue state and notifications across the app.
  *
  * Shares active queue count across CustomerDashboard, QueueTracking,
  * and the sidebar badge — without duplicate API calls or prop-drilling.

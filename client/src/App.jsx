@@ -2,7 +2,6 @@ import { Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import DemoBanner from './components/DemoBanner.jsx';
 import ProtectedRoute, { GuestRoute } from './components/ProtectedRoute.jsx';
-import SyllabusEvaluationModal from './components/SyllabusEvaluationModal.jsx';
 import BookingCartDrawer from './components/BookingCartDrawer.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
@@ -12,17 +11,11 @@ import { BusinessDetails, BusinessSearch } from './pages/BusinessPages.jsx';
 import { CustomerDashboard, CustomerHistory, NotificationsPage, ProfilePage, QueueTracking, SettingsPage } from './pages/CustomerPages.jsx';
 import { AddWalkIn, ServiceManagement, StaffAppointments, StaffDashboard, StaffHistory, StaffStatistics, TodaysQueue, StaffBranch } from './pages/StaffPages.jsx';
 import PublicDisplay from './pages/PublicDisplay.jsx';
-import PortfolioLayout from './pages/portfolio/PortfolioLayout.jsx';
-import PortfolioHome from './pages/portfolio/PortfolioHome.jsx';
-import PortfolioAbout from './pages/portfolio/PortfolioAbout.jsx';
-import PortfolioProjects from './pages/portfolio/PortfolioProjects.jsx';
-import PortfolioContact from './pages/portfolio/PortfolioContact.jsx';
 
 export default function App() {
   return (
     <ErrorBoundary>
       <DemoBanner />
-      <SyllabusEvaluationModal />
       <BookingCartDrawer />
       <Routes>
         {/* Public Browsing Routes */}
@@ -31,14 +24,6 @@ export default function App() {
         <Route path="/businesses" element={<BusinessSearch />} />
         <Route path="/businesses/:businessId" element={<BusinessDetails />} />
         <Route path="/display/:businessId" element={<PublicDisplay />} />
-
-        {/* Mini-Project 1: Student Portfolio SPA with Nested Routing */}
-        <Route path="/portfolio" element={<PortfolioLayout />}>
-          <Route index element={<PortfolioHome />} />
-          <Route path="about" element={<PortfolioAbout />} />
-          <Route path="projects" element={<PortfolioProjects />} />
-          <Route path="contact" element={<PortfolioContact />} />
-        </Route>
 
         {/* Guest-Protected Auth Routes (Redirects already logged-in users to their dashboard) */}
         <Route element={<GuestRoute />}>

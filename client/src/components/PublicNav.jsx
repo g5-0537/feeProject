@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Home, Building2, HelpCircle, User, Briefcase, LogOut, UserPlus, Sparkles, ShoppingBag, FolderGit2 } from 'lucide-react';
+import { Menu, X, Home, Building2, HelpCircle, User, Briefcase, LogOut, UserPlus, Sparkles, ShoppingBag } from 'lucide-react';
 import Logo from './Logo.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -86,9 +86,6 @@ export default function PublicNav() {
           How It Works
         </button>
         <NavLink to="/about">About</NavLink>
-        <NavLink to="/portfolio" className="portfolio-nav-pill-link">
-          <FolderGit2 size={14} /> Portfolio
-        </NavLink>
         
         {/* Shopping Cart / Booking Basket Button */}
         <button
@@ -173,10 +170,6 @@ export default function PublicNav() {
             <NavLink to="/businesses" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
               <Building2 size={18} />
               <span>Businesses &amp; Branches</span>
-            </NavLink>
-            <NavLink to="/portfolio" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
-              <FolderGit2 size={18} />
-              <span>Student Portfolio (FEE-II)</span>
             </NavLink>
             <button 
               type="button" 

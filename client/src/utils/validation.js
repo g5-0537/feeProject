@@ -1,7 +1,7 @@
 /**
  * Form Validation Strategies Utility
  * Implements client-side validation rules, regex patterns, and field-level validators.
- * Aligned with React Form Handling syllabus requirements.
+ * Shared form validation rules.
  */
 
 export const VALIDATION_RULES = {

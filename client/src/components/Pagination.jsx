@@ -1,6 +1,6 @@
 /**
  * Pagination — Prev/Next pagination controls UI component.
- * Demonstrates: Pagination UI (Syllabus Topics 67-72)
+ * Shared pagination controls.
  */
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 

@@ -649,7 +649,7 @@ export function CustomerHistory({ type }) {
     return () => controller.abort();
   }, [endpoint, reloadKey]);
 
-  // Search + Filter + Sort (Syllabus 61-66)
+  // Search, filter, and sort customer history.
   const { processed, search, setSearch, filter, setFilter, sortKey, sortDir, toggleSort } = useTableControls(rows, {
     searchFields: ['business_name', 'service_name'],
     filterField: 'status',
