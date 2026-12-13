@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Database, RotateCcw, X, Server } from 'lucide-react';
-import { isMockModeActive, resetMockDB } from '../services/mockData.js';
-import Modal from './Modal.jsx';
+import { Database, X, Server } from 'lucide-react';
+import { isMockModeActive } from '../services/mockData.js';
 
 /**
  * DemoBanner Component
@@ -13,7 +12,6 @@ export default function DemoBanner() {
     message: ''
   });
   const [dismissed, setDismissed] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -59,25 +57,10 @@ export default function DemoBanner() {
 
   if (dismissed || dbStatus.mode === 'detecting') return null;
 
-  function handleReset() {
-    resetMockDB();
-    setConfirmReset(false);
-    window.location.reload();
-  }
-
   const isLiveMySQL = dbStatus.mode === 'mysql';
 
   return (
     <>
-      <Modal
-        isOpen={confirmReset}
-        title="Reset demo data?"
-        message="This restores the in-browser demo database to its original seed data."
-        confirmText="Reset Data"
-        danger
-        onConfirm={handleReset}
-        onCancel={() => setConfirmReset(false)}
-      />
       <div className={`demo-banner ${isLiveMySQL ? 'banner-mysql-live' : 'banner-mock-active'}`} role="status">
         <div className="demo-banner-content">
           <span className="demo-badge">
@@ -98,20 +81,11 @@ export default function DemoBanner() {
               </>
             ) : (
               <>
-                Running <strong>Reactive In-Browser Storage</strong> (Offline / GitHub Pages Fallback). Customer: <code>john@example.com</code> &bull; Staff: <code>clinic_staff</code>
+                Using <strong>local demo storage</strong> while the API is unavailable.
               </>
             )}
           </span>
           <div className="demo-actions">
-            {!isLiveMySQL && (
-              <button
-                className="demo-reset-btn"
-                onClick={() => setConfirmReset(true)}
-                title="Reset in-browser storage to initial seed data"
-              >
-                <RotateCcw size={12} /> Reset Data
-              </button>
-            )}
             <button
               className="demo-close-btn"
               onClick={() => setDismissed(true)}

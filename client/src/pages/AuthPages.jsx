@@ -491,43 +491,6 @@ function AuthForm({ mode, eyebrow, title, subtitle, buttonText }) {
                 )}
               </button>
 
-              {mode === 'customer-login' && (
-                <div className="demo-credentials-pill">
-                  <div className="demo-credentials-desc">
-                    <span className="demo-pill-tag">MySQL Demo Customer</span>
-                    <span className="demo-pill-account"><code>aarav@example.com</code> &bull; <code>password123</code></span>
-                  </div>
-                  <button
-                    type="button"
-                    className="button small ghost demo-fill-action"
-                    onClick={() => {
-                      updateField('email', 'aarav@example.com');
-                      updateField('password', 'password123');
-                    }}
-                  >
-                    Quick Fill Demo Customer
-                  </button>
-                </div>
-              )}
-
-              {mode === 'staff-login' && (
-                <div className="demo-credentials-pill">
-                  <div className="demo-credentials-desc">
-                    <span className="demo-pill-tag">MySQL Demo Staff</span>
-                    <span className="demo-pill-account"><code>staff@abcclinic.com</code> &bull; <code>password123</code></span>
-                  </div>
-                  <button
-                    type="button"
-                    className="button small ghost demo-fill-action"
-                    onClick={() => {
-                      updateField('email', 'staff@abcclinic.com');
-                      updateField('password', 'password123');
-                    }}
-                  >
-                    Quick Fill Demo Staff
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* Role-Specific Switch Footers */}

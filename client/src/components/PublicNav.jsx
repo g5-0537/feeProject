@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Home, Building2, HelpCircle, User, Briefcase, LogOut, UserPlus, Sparkles, ShoppingBag } from 'lucide-react';
+import { Menu, X, Home, Building2, HelpCircle, User, Briefcase, LogOut, UserPlus, Sparkles } from 'lucide-react';
 import Logo from './Logo.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useCart } from '../context/CartContext.jsx';
 
-export default function PublicNav() {
+export default function PublicNav({ variant }) {
   const {
     customer,
     staff,
@@ -15,7 +14,6 @@ export default function PublicNav() {
     logoutCustomer,
     logoutStaff
   } = useAuth();
-  const { count: cartCount, toggleCart } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -71,7 +69,7 @@ export default function PublicNav() {
   };
 
   return (
-    <header className="topbar" ref={navRef}>
+    <header className={`topbar${variant ? ` topbar-${variant}` : ''}`} ref={navRef}>
       <div className="nav-brand-group">
         <Link to="/" className="plain-link" onClick={() => setMobileOpen(false)}>
           <Logo />
@@ -86,18 +84,6 @@ export default function PublicNav() {
           How It Works
         </button>
         <NavLink to="/about">About</NavLink>
-        
-        {/* Shopping Cart / Booking Basket Button */}
-        <button
-          type="button"
-          className="nav-cart-btn"
-          onClick={toggleCart}
-          title="Open Service Booking Basket"
-          aria-label="Open Booking Basket"
-        >
-          <ShoppingBag size={17} />
-          {cartCount > 0 && <span className="nav-cart-badge">{cartCount}</span>}
-        </button>
         
         {showCustomerNav && (
           <>
@@ -171,17 +157,6 @@ export default function PublicNav() {
               <Building2 size={18} />
               <span>Businesses &amp; Branches</span>
             </NavLink>
-            <button 
-              type="button" 
-              className="mobile-nav-link text-btn" 
-              onClick={() => {
-                setMobileOpen(false);
-                toggleCart();
-              }}
-            >
-              <ShoppingBag size={18} />
-              <span>Booking Basket ({cartCount})</span>
-            </button>
             <button type="button" className="mobile-nav-link text-btn" onClick={handleHowItWorks}>
               <HelpCircle size={18} />
               <span>How It Works</span>

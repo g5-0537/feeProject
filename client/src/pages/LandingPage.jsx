@@ -5,7 +5,6 @@ import {
   BellRing,
   Building2,
   CalendarCheck,
-  CheckCircle2,
   Clock3,
   Compass,
   GitBranch,
@@ -16,7 +15,8 @@ import {
   SlidersHorizontal,
   Smartphone,
   Ticket,
-  Timer
+  Timer,
+  Zap
 } from 'lucide-react';
 import PublicNav from '../components/PublicNav.jsx';
 import Logo from '../components/Logo.jsx';
@@ -143,6 +143,7 @@ export default function LandingPage() {
 
     if (typeof IntersectionObserver === 'undefined') {
       sections.forEach((s) => s.classList.add('is-visible'));
+      mainRef.current?.querySelector('.value-illustration-card')?.classList.add('is-visible');
       return;
     }
 
@@ -159,18 +160,43 @@ export default function LandingPage() {
     );
 
     sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+
+    const illustration = mainRef.current?.querySelector('.value-illustration-card');
+    let illustrationObserver;
+    if (illustration) {
+      if (typeof IntersectionObserver === 'undefined') {
+        illustration.classList.add('is-visible');
+      } else {
+        illustrationObserver = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            illustrationObserver.disconnect();
+          }
+        }, { threshold: 0.35 });
+        illustrationObserver.observe(illustration);
+      }
+    }
+
+    return () => {
+      observer.disconnect();
+      illustrationObserver?.disconnect();
+    };
   }, []);
 
   return (
     <>
-      <PublicNav />
+      <PublicNav variant="landing" />
       <main className="landing-main page-transition-in" ref={mainRef}>
         {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-copy">
             <span className="eyebrow">DIGITAL QUEUE MANAGEMENT</span>
-            <h1><span className="editorial-serif">Your Time</span> Matters. Not The <span className="editorial-strike">Queue</span>.</h1>
+            <h1 className="hero-title-motion" aria-label="Your time matters, not the Queue.">
+              <span aria-hidden="true">
+                <span className="hero-heading-first"><span className="editorial-serif">Your time</span> matters</span>
+                <span className="hero-phrase"><span className="hero-not-the">not the</span><span className="hero-initial-the">the</span><span className="editorial-strike hero-queue-word">Queue</span>.</span>
+              </span>
+            </h1>
             <p className="hero-text">
               QueLess replaces crowded waiting rooms with calm, predictable digital check-ins. Explore verified local businesses, join active queues or reserve appointments remotely, and arrive right when your counter is ready.
             </p>
@@ -186,67 +212,27 @@ export default function LandingPage() {
 
             <div className="hero-trust-row">
               <span className="hero-trust-item">
-                <CheckCircle2 size={16} /> Live counter synchronization
+                <span className="hero-trust-icon trust-icon-live"><Zap size={16} /></span>
+                <span>Live Counter Synchronization</span>
               </span>
               <span className="hero-trust-item">
-                <MapPin size={16} /> Branch wait comparison
+                <span className="hero-trust-icon trust-icon-branch"><MapPin size={16} /></span>
+                <span>Branch Wait Comparison</span>
               </span>
               <span className="hero-trust-item">
-                <ShieldCheck size={16} /> Role-separated portals
+                <span className="hero-trust-icon trust-icon-portal"><ShieldCheck size={16} /></span>
+                <span>Role-Separated Portals</span>
               </span>
             </div>
           </div>
-
-          {/* Custom Live Queue Product Showcase */}
-          <div className="hero-showcase-wrapper" aria-label="Sample queue showcase">
-            <div className="hero-showcase-card">
-              <div className="showcase-header">
-                <div>
-                  <span className="showcase-branch-tag">Illustrative Live Queue</span>
-                  <h2 className="showcase-branch-name">Apex Health Clinic &bull; Main Branch</h2>
-                </div>
-                <span className="showcase-live-status">
-                  <span className="live-pulse-dot" /> Active Flow
-                </span>
-              </div>
-
-              <div className="showcase-token-band">
-                <div>
-                  <span className="showcase-token-label">Customer Token</span>
-                  <div className="showcase-token-value">#47</div>
-                </div>
-                <div className="showcase-serving-box">
-                  <span className="showcase-token-label">Currently Serving</span>
-                  <div className="showcase-serving-value">#39</div>
-                </div>
-              </div>
-
-              <div className="showcase-metrics-pair">
-                <div className="showcase-metric-tile">
-                  <span>People Ahead</span>
-                  <strong>7 visitors</strong>
-                </div>
-                <div className="showcase-metric-tile">
-                  <span>Estimated Wait</span>
-                  <strong>~28 min</strong>
-                </div>
-              </div>
-
-              <div className="showcase-progress-block">
-                <div className="showcase-progress-meta">
-                  <span>Queue Progress</span>
-                  <strong>72% toward your turn</strong>
-                </div>
-                <div className="progress-track">
-                  <span style={{ width: '72%' }} />
-                </div>
-              </div>
-
-              <div className="showcase-caption-bar">
-                <span>General Consultation &bull; Counter 02</span>
-                <span>Sample UI Showcase</span>
-              </div>
-            </div>
+          <div className="hero-illustration-wrap">
+            <img
+              className="hero-illustration"
+              src={`${import.meta.env.BASE_URL}assets/queless-queue-clay-illustration.webp`}
+              alt="An impatient woman checks her smartwatch as several people wait in a green-barrier queue behind her."
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </section>
 
@@ -262,24 +248,34 @@ export default function LandingPage() {
 
               <div className="value-illustration-card" aria-hidden="true">
                 <svg viewBox="0 0 360 150" width="100%" height="150" fill="none">
+                  <g className="flow-step flow-step-one">
                   <rect x="8" y="16" width="96" height="118" rx="14" fill="#101E19" stroke="#344B3E" strokeWidth="1.5" />
                   <circle cx="56" cy="52" r="16" fill="#203C31" stroke="#A6B89A" strokeWidth="1.5" />
                   <path d="M56 44V52L62 56" stroke="#A6B89A" strokeWidth="2" strokeLinecap="round" />
                   <rect x="26" y="84" width="60" height="8" rx="4" fill="#456454" />
                   <rect x="34" y="102" width="44" height="6" rx="3" fill="#344B3E" />
+                  </g>
 
-                  <path d="M114 75H142" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
-                  <circle cx="128" cy="75" r="4" fill="#A6B89A" />
+                  <g className="flow-connector flow-connector-one">
+                    <path d="M114 75H142" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
+                    <circle cx="128" cy="75" r="4" fill="#A6B89A" />
+                  </g>
 
+                  <g className="flow-step flow-step-two">
                   <rect x="148" y="16" width="104" height="118" rx="14" fill="#101E19" stroke="#A6B89A" strokeWidth="1.5" />
                   <text x="200" y="54" textAnchor="middle" fill="#D9D0B8" fontSize="11" fontFamily="Inter, sans-serif">TOKEN</text>
                   <text x="200" y="84" textAnchor="middle" fill="#F5F0E6" fontSize="26" fontWeight="800" fontFamily="Manrope, sans-serif">#47</text>
                   <rect x="168" y="102" width="64" height="8" rx="4" fill="#A6B89A" />
+                  </g>
 
-                  <path d="M262 75H286" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
+                  <g className="flow-connector flow-connector-two">
+                    <path d="M262 75H286" stroke="#A6B89A" strokeWidth="2" strokeDasharray="4 4" />
+                  </g>
 
+                  <g className="flow-step flow-step-three">
                   <rect x="290" y="34" width="62" height="82" rx="14" fill="#101E19" stroke="#344B3E" strokeWidth="1.5" />
                   <path d="M312 75L319 82L332 67" stroke="#A6B89A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
                 </svg>
                 <p className="value-illustration-caption">
                   Join remotely, follow live counter updates, and walk in only when your turn approaches.
@@ -380,7 +376,7 @@ export default function LandingPage() {
       </main>
 
       {/* Multi-Column Footer */}
-      <footer className="site-footer-grid-wrap">
+      <footer className="site-footer-grid-wrap landing-footer">
         <div className="site-footer-columns">
           <div className="footer-brand-col">
             <Logo />
